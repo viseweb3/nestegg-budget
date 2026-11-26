@@ -1,43 +1,44 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NestEgg — Household Budget</title>
-<meta name="description" content="NestEgg is the Marlowe household's budget: plan the month, track every dollar, and watch the savings goals grow.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3 28 13v13a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V13L16 3Z' fill='%23f4b942'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="/style.css">
+<meta name="description" content="NestEgg: a household budget site for the Alvarez family. Track spending, budgets, bills, savings goals and monthly reports — all offline, in your browser.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cellipse cx='16' cy='18' rx='11' ry='13' fill='%231e6b47'/%3E%3Ccircle cx='12' cy='15' r='2' fill='%23fbf7ef'/%3E%3Ccircle cx='20' cy='15' r='2' fill='%23fbf7ef'/%3E%3Cpath d='M12 21q4 3 8 0' stroke='%23fbf7ef' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="topbar">
   <div class="wrap topbar-inner">
-    <a class="brand" href="#/">
+    <a class="brand" href="#/dashboard" aria-label="NestEgg home">
       <span class="brand-mark" aria-hidden="true">
-        <svg viewBox="0 0 32 32" width="30" height="30"><path d="M16 3 28 13v13a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V13L16 3Z" fill="#f4b942"/><path d="M11 26v-8a5 5 0 0 1 10 0v8" fill="none" stroke="#1d4d3b" stroke-width="2.4" stroke-linecap="round"/><circle cx="16" cy="14" r="2.2" fill="#1d4d3b"/></svg>
+        <svg viewBox="0 0 32 32" width="30" height="30"><ellipse cx="16" cy="18" rx="11" ry="13" fill="#fbf7ef"/><circle cx="12" cy="15" r="2" fill="#1e6b47"/><circle cx="20" cy="15" r="2" fill="#1e6b47"/><path d="M12 21q4 3 8 0" stroke="#1e6b47" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
       </span>
       <span class="brand-name">NestEgg</span>
-      <span class="brand-sub">Household Budget</span>
+      <span class="brand-tag">Household budget</span>
     </a>
     <nav class="mainnav" aria-label="Sections">
-      <a href="#/" data-route="">Dashboard</a>
+      <a href="#/dashboard" data-route="dashboard">Dashboard</a>
       <a href="#/budget" data-route="budget">Budget</a>
       <a href="#/transactions" data-route="transactions">Transactions</a>
       <a href="#/goals" data-route="goals">Goals</a>
       <a href="#/bills" data-route="bills">Bills</a>
       <a href="#/reports" data-route="reports">Reports</a>
     </nav>
-    <div class="month-chip" aria-label="Current month">November 2026</div>
   </div>
 </header>
 <main class="wrap" id="view" aria-live="polite"></main>
 <footer class="footer">
   <div class="wrap">
-    <p><strong>NestEgg</strong> — the Marlowe household's budget, kept on this device. Your figures never leave your browser: everything is stored locally.</p>
-    <p class="footer-links">
-      <a href="#/">Dashboard</a> · <a href="#/budget">Budget</a> · <a href="#/transactions">Transactions</a> · <a href="#/goals">Goals</a> · <a href="#/bills">Bills</a> · <a href="#/reports">Reports</a>
-    </p>
+    <p><strong>NestEgg</strong> — the Alvarez household budget. Your numbers live only in this browser (localStorage); nothing is sent anywhere. Built for the make.fun best household budget site bounty.</p>
+    <p class="fineprint">Figures shown are the household's real November 2026 numbers. “Left to spend” is income minus spending so far; the daily figure divides what is left in your budgets by the days left in the month.</p>
   </div>
 </footer>
-<script type="module" src="/main.js"></script>
+<script src="data.js"></script>
+<script src="format.js"></script>
+<script src="charts.js"></script>
+<script src="views.js"></script>
+<script src="main.js"></script>
 </body>
 </html>

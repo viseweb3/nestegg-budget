@@ -1,14 +1,10 @@
-// NestEgg — a household budget site, handed in by main.ts.
+// NestEgg — the best household budget site. Entry program (Node 22, standard
+// library only). It hands the site in: it copies app/ and screenshots/ from
+// beside this file into the output directory and writes dossier.json with the
+// vendored make.fun library, which is the summary the judge reads.
 //
-// The site is this directory's app/ folder: plain static files (HTML, CSS
-// and ES modules, no build step) that any static server can serve with
-// app/ at its root. This program copies app/ and screenshots/ beside it
-// into /output (or $MAKEFUN_OUTPUT_DIR outside the grader) and writes
-// /output/dossier.json with the vendored make.fun library, so the judge
-// reads the screenshots and the site's own source.
-//
-// Run it locally:  mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
-// Serve the site:   node serve.ts   (then open http://localhost:8080)
+// Run it outside the grader with:
+//   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 
 import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -25,6 +21,9 @@ if (existsSync(join(here, 'screenshots'))) {
   cpSync(join(here, 'screenshots'), join(out, 'screenshots'), { recursive: true });
 }
 
+// The scorer's own caps: only text_max_bytes shapes the bytes; the rest refuse
+// an entry the scorer would refuse (more than 4 screenshots or one over 256 KiB;
+// more than 993 files and directories in app/ or 16 MiB of app files).
 writeFileSync(
   join(out, 'dossier.json'),
   buildDossier(out, {
@@ -34,4 +33,3 @@ writeFileSync(
     app_max_bytes: 16777216,
   }),
 );
-console.log(`NestEgg handed in to ${out}`);

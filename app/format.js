@@ -1,37 +1,47 @@
-// NestEgg formatting helpers: money and dates, one place, used everywhere.
+// NestEgg — small formatting helpers. No dependencies, no network.
 
-export function money(n, { sign = false } = {}) {
-  const abs = Math.abs(n);
-  const text = '$' + abs.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-  if (n < 0) return '-' + text;
-  return sign && n > 0 ? '+' + text : text;
+function fmtMoney(n) {
+  return '$' + Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 }
 
-export function moneyShort(n) {
-  return '$' + Math.round(Math.abs(n)).toLocaleString('en-US');
+function fmtMoney0(n) {
+  return '$' + Math.round(Number(n || 0)).toLocaleString('en-US');
 }
 
-export function niceDate(iso) {
-  const [y, m, d] = iso.split('-').map(Number);
-  return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString('en-US', {
-    weekday: 'short', month: 'short', day: 'numeric', timeZone: 'UTC',
-  });
+function fmtDate(iso) {
+  const parts = String(iso).split('-');
+  if (parts.length !== 3) return String(iso);
+  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  return months[Number(parts[1]) - 1] + ' ' + Number(parts[2]);
 }
 
-export function niceDateLong(iso) {
-  const [y, m, d] = iso.split('-').map(Number);
-  return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString('en-US', {
-    month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC',
-  });
+function monthName(key) {
+  const parts = String(key).split('-');
+  const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  return months[Number(parts[1]) - 1] + ' ' + parts[0];
 }
 
-export function daysUntil(iso, fromIso) {
-  const parse = (s) => { const [y, m, d] = s.split('-').map(Number); return Date.UTC(y, m - 1, d); };
-  return Math.round((parse(iso) - parse(fromIso)) / 86400000);
+function monthShort(key) {
+  const parts = String(key).split('-');
+  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  return months[Number(parts[1]) - 1] + ' ' + parts[0].slice(2);
 }
 
-export function escapeHtml(s) {
-  return String(s).replace(/[&<>"']/g, (c) => ({
-    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
-  })[c]);
+function pct(part, whole) {
+  if (!whole) return 0;
+  return Math.round((part / whole) * 100);
+}
+
+function esc(s) {
+  return String(s == null ? '' : s)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function signed(n) {
+  const v = Number(n || 0);
+  return (v > 0 ? '+' : '') + fmtMoney(v);
 }
