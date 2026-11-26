@@ -59,6 +59,8 @@ export function dashboard(store) {
   const upcoming = store.bills.filter((b) => !b.paid && daysUntil(b.due, TODAY) >= 0)
     .sort((a, b) => a.due.localeCompare(b.due)).slice(0, 4);
   const topGoal = [...store.goals].sort((a, b) => (b.saved / b.target) - (a.saved / a.target))[0];
+  const monthDays = new Date(Date.UTC(Number(month.slice(0, 4)), Number(month.slice(5, 7)), 0)).getUTCDate();
+  const daysLeft = monthDays - Number(TODAY.slice(8, 10));
 
   return `<div class="page-head">
     <h1>Good evening, Marlowe household</h1>
@@ -71,7 +73,7 @@ export function dashboard(store) {
       <div class="note">${spentPct}% of the ${money(budgetTotal)} monthly budget</div>
       <div class="progress"><span class="${spentPct > 95 ? 'red' : spentPct > 80 ? 'amber' : ''}" style="width:${Math.min(100, spentPct)}%"></span></div></div>
     <div class="card stat ${remaining >= 0 ? 'good' : 'warn'}"><div class="label">Left to spend</div><div class="value">${money(remaining)}</div>
-      <div class="note">${remaining >= 0 ? 'On track — about ' + money(remaining / 5) + ' a day until the 30th' : 'Over budget this month'}</div></div>
+      <div class="note">${remaining >= 0 ? 'On track — about ' + money(remaining / daysLeft) + ' a day for the last ' + daysLeft + ' days of the month' : 'Over budget this month'}</div></div>
   </div>
   <div class="grid cols-2" style="margin-top:16px">
     <section class="card">
@@ -341,7 +343,7 @@ export function reports(store) {
   const insights = [
     `<b>${topCat.label}</b> is the biggest spend this month at ${money(topCat.value)} — ${Math.round((topCat.value / spent) * 100)}% of everything out.`,
     `The household saved <b>${money(income - spent)} (${savingsRate}% of income)</b> in ${monthLabel(month)} so far, against a six-month average spend of ${money(avgSpent)} a month.`,
-    `Groceries are running <b>${money(byCat.groceries - 669)}</b> above September's ${money(669)} — the Thanksgiving shop explains most of it, and the last week of the month is usually the cheapest.`,
+    `Groceries are running <b>${money(byCat.groceries - MONTH_HISTORY['2026-09'].spent.groceries)}</b> above September's ${money(MONTH_HISTORY['2026-09'].spent.groceries)} — the Thanksgiving shop explains most of it, and the last week of the month is usually the cheapest.`,
     `Eating out is <b>${money((store.budgets.dining ?? 260) - byCat.dining)}</b> under its limit. One more takeaway still fits the plan.`,
     `If spending holds at the current pace, the month closes around <b>${money(Math.round(spent * 30 / 25))}</b> out — inside the ${money(totalBudget(store))} plan.`,
   ];
